@@ -1,0 +1,356 @@
+/* === CÁC KEYFRAME HIỆU ỨNG === */
+
+/* Hiệu ứng nền gradient chuyển động */
+@keyframes animatedGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Hiệu ứng mờ dần khi tải trang */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* === PHẦN 1: CSS CHUNG VÀ TRANG ĐĂNG NHẬP (index.html) === */
+
+body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Nâng cấp: Nền gradient động */
+    background: linear-gradient(135deg, #ffdde1, #ffb6c1, #e9a8d9, #fbc2eb);
+    background-size: 300% 300%;
+    animation: animatedGradient 12s ease infinite;
+}
+
+/* Container chính cho biểu mẫu */
+.container {
+    background-color: rgba(255, 255, 255, 0.95); /* Hơi trong suốt 1 chút */
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+    width: 350px;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    /* Nâng cấp: Hiệu ứng Fade-in */
+    opacity: 0; /* Bắt đầu ẩn */
+    animation: fadeIn 0.8s ease-out 0.3s forwards; /* 0.3s delay */
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+h2 {
+    text-align: center;
+    color: #f06292;
+    margin-top: 0;
+}
+
+/* Kiểu cho ô nhập liệu */
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ffcdd2;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #fff;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #f06292;
+    box-shadow: 0 0 8px rgba(240, 98, 146, 0.3);
+}
+
+/* Kiểu cho nút bấm */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ec407a;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: #d81b60;
+    transform: translateY(-2px);
+}
+
+/* Link chuyển đổi form */
+.toggle-link {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.toggle-link a {
+    color: #ec407a;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.toggle-link a:hover {
+    text-decoration: underline;
+}
+
+#register-form {
+    display: none;
+}
+
+/* Kiểu cho thông báo lỗi/thành công */
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.message.error {
+    color: #d32f2f;
+    display: block;
+}
+
+.message.success {
+    color: #388e3c;
+    display: block;
+}
+
+
+/* === PHẦN 2: CSS BỔ SUNG CHO TRANG BÁNH (cakes.html) === */
+
+/* Header */
+.header {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9); /* Hơi trong suốt */
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    z-index: 100;
+    backdrop-filter: blur(5px); /* Hiệu ứng mờ nền */
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #ec407a;
+    font-weight: 700;
+}
+
+.user-info img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #fce4ec;
+}
+
+.btn-logout {
+    padding: 8px 15px;
+    background: #fce4ec;
+    color: #d81b60;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-logout:hover {
+    background: #f8bbd0;
+    transform: translateY(-1px);
+}
+
+/* Layout chính của trang */
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 100px 30px 30px 30px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    flex-direction: row;
+    align-items: flex-start;
+    /* Nâng cấp: Hiệu ứng Fade-in */
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 0.5s forwards; /* Delay 0.5s */
+}
+
+.form-column {
+    flex: 1;
+    min-width: 350px;
+}
+
+.list-column {
+    flex: 2;
+    min-width: 300px;
+}
+
+/* Form thêm bánh */
+.form-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    backdrop-filter: blur(5px);
+}
+
+.form-container textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ffcdd2;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-container textarea:focus {
+    outline: none;
+    border-color: #f06292;
+    box-shadow: 0 0 8px rgba(240, 98, 146, 0.3);
+}
+
+/* Danh sách bánh */
+.list-column h2 {
+    color: #f06292;
+    border-bottom: 2px solid #fce4ec;
+    padding-bottom: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.cake-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Thẻ hiển thị từng cái bánh */
+.cake-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Nâng cấp: Hiệu ứng Hover cho thẻ bánh */
+.cake-card:hover {
+    transform: translateY(-7px) rotate(1.5deg); /* Hơi nghiêng 1 chút */
+    box-shadow: 0 10px 30px rgba(236, 64, 122, 0.3); /* Bóng hồng đậm hơn */
+}
+
+.cake-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid #fce4ec;
+}
+
+.cake-card-content {
+    padding: 15px;
+}
+
+.cake-card-content h3 {
+    margin: 0 0 5px 0;
+    color: #d81b60;
+}
+
+.cake-card-content .category {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #f06292;
+    background: #fce4ec;
+    padding: 3px 8px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.cake-card-content .price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+    margin: 10px 0;
+}
+
+.cake-card-content p {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 10px 0 0 0;
+    min-height: 40px;
+}
+
+.cake-card-content .creator {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 10px;
+    padding-top: 5px;
+    border-top: 1px dashed #fce4ec;
+}
+
+
+/* === PHẦN 3: CSS CHO HATSUNE MIKU === */
+
+.mascot-container {
+    position: fixed; /* Cố định trên màn hình */
+    bottom: 0;
+    right: 20px;
+    width: 250px; /* Điều chỉnh kích thước Miku */
+    z-index: 200;
+    pointer-events: none; /* Cho phép click xuyên qua */
+    /* Nâng cấp: Hiệu ứng Fade-in cho Miku */
+    opacity: 0;
+    animation: fadeIn 1s ease-out 1.2s forwards; /* Xuất hiện sau cùng */
+}
+
+.mascot-container img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 15px rgba(236, 64, 122, 0.3)); /* Đổ bóng hồng cho Miku */
+}

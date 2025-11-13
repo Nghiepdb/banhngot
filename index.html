@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập | Phong cách Anime</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container" id="auth-container">
+        <form id="login-form" class="form">
+            <h2>Đăng nhập</h2>
+            <div class="input-group">
+                <input type="text" id="login-username" placeholder="Tên đăng nhập" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="login-password" placeholder="Mật khẩu" required>
+            </div>
+            <button type="submit">Đăng nhập</button>
+            <p class="toggle-link">
+                Chưa có tài khoản? <a href="#" id="show-register">Đăng ký ngay</a>
+            </p>
+        </form>
+
+        <form id="register-form" class="form">
+            <h2>Đăng ký</h2>
+            <div class="input-group">
+                <input type="text" id="reg-username" placeholder="Tên đăng nhập" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="reg-email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="reg-password" placeholder="Mật khẩu" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="reg-fullname" placeholder="Họ và Tên" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="reg-avatar" placeholder="Link Avatar (tùy chọn)">
+            </div>
+            <button type="submit">Đăng ký</button>
+            <p class="toggle-link">
+                Đã có tài khoản? <a href="#" id="show-login">Đăng nhập</a>
+            </p>
+        </form>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <div class="mascot-container">
+        <img src="./images/miku.png" alt="Hatsune Miku Mascot">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

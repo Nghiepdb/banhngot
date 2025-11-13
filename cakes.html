@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng Bánh Ngọt</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="user-info">
+            <img id="user-avatar" src="https://i.pravatar.cc/50" alt="Avatar">
+            <span id="welcome-message">Chào mừng, đang tải...</span>
+        </div>
+        <button id="logout-button" class="btn-logout">Đăng xuất</button>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="form-column">
+            <form id="create-cake-form" class="form-container">
+                <h2>Thêm Bánh Mới 🍰</h2>
+                <div class="input-group">
+                    <input type="text" id="cake-name" placeholder="Tên bánh" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="cake-category" placeholder="Loại bánh (vd: Bánh ngọt)" required>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="cake-price" placeholder="Giá tiền" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="cake-image" placeholder="Link hình ảnh" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="cake-description" placeholder="Mô tả bánh" rows="3"></textarea>
+                </div>
+                <button type="submit">Thêm bánh</button>
+                <div id="cake-message" class="message"></div>
+            </form>
+        </div>
+
+        <div class="list-column">
+            <h2>Danh Sách Bánh Hiện Có</h2>
+            <div id="cake-list" class="cake-list-container">
+                <p>Đang tải danh sách bánh...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mascot-container">
+        <img src="./images/miku.png" alt="Hatsune Miku Mascot">
+    </div>
+
+    <script src="cakes.js"></script>
+</body>
+</html>
